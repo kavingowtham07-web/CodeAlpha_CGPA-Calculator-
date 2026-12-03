@@ -11,7 +11,14 @@ A console-based **CGPA & GPA Calculator** written in C++17 for **CodeAlpha C++ P
 - Displays a formatted per-course breakdown (`Course`, `Grade`, `Grade Point`, `Credit Hours`, `Earned Grade Points`), **Semester GPA**, and **Final CGPA**.
 - Input validation for all numeric and grade entries.
 
-## Build & Run
+## Local Web Interface (`docs/`)
+
+In addition to the C++ console application (`main.cpp`), a browser-based UI is included in [`docs/index.html`](docs/index.html) for personal use:
+
+- Open `docs/index.html` directly in any web browser (works offline with automatic `localStorage` saving and print-to-PDF support).
+- Optional GitHub Pages hosting: in your GitHub repository **Settings → Pages**, select **Deploy from a branch** → `main` → `/docs`.
+
+## Build & Run (C++ Console App)
 
 ### Using `g++` (MinGW / GCC / Linux / macOS)
 

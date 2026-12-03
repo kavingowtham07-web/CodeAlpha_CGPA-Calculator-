@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA &amp; GPA Calculator</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-text">
+        <p class="eyebrow">Academic Grade Tracker</p>
+        <h1>CGPA &amp; GPA Calculator</h1>
+        <p class="subtitle">Calculate semester GPA and overall CGPA across multiple semesters. Saved automatically in your browser.</p>
+      </div>
+      <div class="topbar-actions no-print">
+        <button type="button" id="btn-sample" class="btn btn-secondary">Load Sample</button>
+        <button type="button" id="btn-print" class="btn btn-secondary">Print Report</button>
+        <button type="button" id="btn-reset" class="btn btn-danger-ghost">Reset All</button>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="workspace-col" aria-label="Course and semester inputs">
+        <!-- Settings & Previous Record -->
+        <section class="card settings-card">
+          <div class="card-header">
+            <h2>Grading Configuration</h2>
+            <span id="scale-badge" class="badge">10.0 Scale</span>
+          </div>
+
+          <div class="config-grid">
+            <div class="field-group">
+              <label for="scale-select">Grading Scale</label>
+              <select id="scale-select">
+                <option value="10">10.0 Scale (O, A+, A, ... or 0–10)</option>
+                <option value="4">4.0 Scale (A+, A, A-, ... or 0–4)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="prev-credits">Previous Total Credits <span class="muted">(optional)</span></label>
+              <input type="number" id="prev-credits" min="0" max="1000" step="0.5" placeholder="0">
+            </div>
+
+            <div class="field-group">
+              <label for="prev-cgpa">Previous CGPA <span class="muted">(optional)</span></label>
+              <input type="number" id="prev-cgpa" min="0" max="10" step="0.01" placeholder="0.00">
+            </div>
+          </div>
+
+          <p id="scale-reference" class="scale-ref"></p>
+        </section>
+
+        <!-- Semesters Container -->
+        <div id="semesters-container" class="semesters-stack"></div>
+
+        <div class="add-semester-bar no-print">
+          <button type="button" id="btn-add-semester" class="btn btn-primary">+ Add Semester</button>
+        </div>
+      </section>
+
+      <!-- Live Summary Sidebar -->
+      <aside class="summary-col" aria-label="Academic summary">
+        <section class="card summary-card">
+          <div class="summary-hero">
+            <span class="summary-label">Final CGPA</span>
+            <div class="cgpa-readout" aria-live="polite">
+              <span id="final-cgpa">0.00</span>
+              <span id="final-cgpa-max" class="cgpa-max">/ 10.00</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="cgpa-progress" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <dl class="metrics-grid">
+            <div class="metric-box">
+              <dt>Total Credits</dt>
+              <dd id="overall-credits">0.00</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Total Grade Points</dt>
+              <dd id="overall-points">0.00</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Semesters</dt>
+              <dd id="overall-semesters">0</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Total Courses</dt>
+              <dd id="overall-courses">0</dd>
+            </div>
+          </dl>
+
+          <div class="breakdown-section">
+            <h3>Semester Breakdown</h3>
+            <div class="table-wrap">
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>Semester</th>
+                    <th class="num">Credits</th>
+                    <th class="num">Grade Pts</th>
+                    <th class="num">GPA</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-tbody">
+                  <tr>
+                    <td colspan="4" class="empty-cell">Add courses to see breakdown</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="validation-banner" class="validation-banner" hidden></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
